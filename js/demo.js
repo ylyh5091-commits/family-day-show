@@ -16,21 +16,21 @@
 window.addEventListener('DOMContentLoaded', () => {
   const r = document.createElement('div');
   r.className = 'demo-ribbon';
-  r.innerHTML = '🎪 체험판 · 예시 기록이에요 <button type="button" class="share">💛 카톡 자랑</button> <button type="button" class="reset">처음처럼</button>';
+  r.innerHTML = '🎈 마음껏 눌러 봐! <button type="button" class="share" title="카톡으로 이 앱 자랑하기">💌 자랑하기</button> <button type="button" class="reset" title="처음 모습으로 돌아가기">🔄 처음부터</button>';
   // 카카오톡 등으로 체험판 링크 보내기: 휴대폰 공유 창 → 안 되면 복사 → 그것도 안 되면 링크를 보여 줘요
   const LINK = /\.github\.io$/.test(location.hostname) ? location.origin + location.pathname : 'https://claude.ai/artifact/BmWRGiyuvbvNPNqK6F58CD';
   const MSG = '🎀 오늘도 행복한 우리가족 — 아이와 엄마 아빠가 마음 카드·편지·오늘의 질문을 주고받는 가족 앱이에요. 한번 눌러 보세요! 💞';
   r.querySelector('.share').onclick = async () => {
     try { if (navigator.share) { await navigator.share({ title: '오늘도 행복한 우리가족 체험판', text: MSG, url: LINK }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
-    try { await navigator.clipboard.writeText(MSG + '\n' + LINK); App.toast('링크를 복사했어요! 카톡 대화창에 붙여 넣어 주세요 💛'); return; } catch (e) { /* 복사 막힘 */ }
-    App.modal(`<h3>💛 카톡으로 자랑하기</h3><p>아래 글을 길게 눌러 복사해서 카톡에 붙여 넣어 주세요.</p>
+    try { await navigator.clipboard.writeText(MSG + '\n' + LINK); App.toast('링크를 담았어! 카톡 대화창에 붙여 넣어 줘 💛'); return; } catch (e) { /* 복사 막힘 */ }
+    App.modal(`<h3>💌 우리 가족 앱 자랑하기</h3><p>아래 글을 꾹 눌러 복사해서 카톡에 붙여 넣어 줘!</p>
       <textarea readonly rows="4" style="width:100%">${MSG}\n${LINK}</textarea>`);
   };
   r.querySelector('.reset').onclick = () => {
     try { localStorage.removeItem('kid-planner-demo'); } catch (e) { /* 저장소를 못 쓰는 곳이면 그냥 새로 채워요 */ }
     Store.data = null; Store.load();
     document.body.dataset.theme = Store.data.family.theme || 'strawberry';
-    App.go('home'); App.toast('처음 모습으로 돌아왔어요 🎪');
+    App.go('home'); App.toast('짠! 처음 모습으로 돌아왔어 🎈 마음껏 다시 눌러 봐!');
   };
   document.body.appendChild(r);
 });
