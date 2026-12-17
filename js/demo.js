@@ -4,12 +4,14 @@
   const mine = window.MY_PROFILE || {};
   const name = typeof mine.childName === 'string' && mine.childName.trim() ? mine.childName.trim().slice(0, 10) : '봄이';
   const title = '오늘도 행복한 우리가족';   // 체험판 앱 이름 (아이 이름은 인사말에만)
+  const s0 = Array.isArray(mine.siblings) ? mine.siblings[0] : null;   // 동생은 이름만 (나이·성은 버려요)
+  const sibs = s0 && typeof s0.name === 'string' && s0.name.trim() ? [{ name: s0.name.trim().slice(0, 10) }] : [];
   window.MY_PROFILE = undefined;   // 나머지 개인 정보는 체험판에서 버려요
   window.DEMO_MODE = true;
   window.DEMO_NAME = name;
   window.DEMO_VER = '·3';   // 예시 기록이 바뀌면 숫자를 올려요 (예전 체험 기록을 새 예시로)
   window.DEMO_PROFILE = {
-    appTitle: title, childName: name, grade: 3, classNo: '', birthday: '',
+    appTitle: title, childName: name, siblings: sibs, grade: 3, classNo: '', birthday: '',
     school: { name: '', region: '', atptCode: '', schoolCode: '', homepage: '', links: [], newsBoards: [] }
   };
 })();

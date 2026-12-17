@@ -7,7 +7,7 @@
     const n = s ? s.name.trim() : '';
     if (!n) return { call: '동생', at: '동생' };
     const c = n.charCodeAt(n.length - 1) - 0xAC00;
-    const call = (c >= 0 && c <= 11171 && c % 28) ? n + '이' : n;   // 받침 있으면 '재율이'처럼
+    const call = (c >= 0 && c <= 11171 && c % 28) ? n + '이' : n;   // 받침 있으면 이름 뒤에 '이'를 붙여 불러요
     return { call, at: call };
   };
   const on = () => (Store.profile().siblings || []).length > 0 || Store.demo;
@@ -29,7 +29,7 @@
     ['🎁', '{b}에게 내 장난감 하나 빌려주기'],
     ['🏃', '{b}랑 거실에서 동물 흉내 놀이']
   ];
-  // 받침에 맞춰 조사 붙이기: 재율이랑 / 동생이랑, 재율이가 / 동생이
+  // 받침에 맞춰 조사 붙이기: 동생이랑 / 누나랑, 동생이 / 누나가
   const bat = (w) => { const c = w.charCodeAt(w.length - 1) - 0xAC00; return c >= 0 && c <= 11171 && c % 28 > 0; };
   const josa = (w, a, b) => w + (bat(w) ? a : b);
   const fill = (s) => s.replace(/\{b\}(랑|가)?/g, (m, j) => {
