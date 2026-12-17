@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <!-- 🔒 개인정보 보호: 브라우저가 직접 지키는 보안 규칙
+       - 데이터 통신(fetch)은 교육청 NEIS 공개 정보 주소로만 허용 → 가족 기록이 다른 곳으로 나갈 수 없음
+       - 스크립트는 이 폴더의 파일만 실행, 외부 폼 전송 금지 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' file: data: blob:; connect-src https://open.neis.go.kr; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+  <title>우리 가족 하루 체험판</title>
+  <meta name="robots" content="noindex, nofollow">
+  <!-- 둥근 글씨체(Jua), 손글씨체(Gaegu). 글꼴 파일만 내려받으며 개인정보는 보내지 않습니다. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&display=swap">
+  <!-- 📱 홈 화면에 추가하면 앱처럼 열려요 -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/favicon-64.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#B595FF">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app" id="page"></main>
+  <nav class="tabs" id="tabs"></nav>
+  <script src="js/demo-name.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/family.js"></script>
+  <script src="js/mailbox.js"></script>
+  <script src="js/week.js"></script>
+  <script src="js/school.js"></script>
+  <script src="js/fun.js"></script>
+  <script src="js/parents.js"></script>
+  <script src="js/wish.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/safety.js"></script>
+</body>
+</html>
