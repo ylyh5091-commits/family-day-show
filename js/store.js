@@ -82,6 +82,7 @@
         grade: +(o.grade || base.grade || 0),
         classNo: o.classNo || base.classNo || '',
         birthday: o.birthday || base.birthday || '',   // 'MM-DD'
+        siblings: (Array.isArray(o.siblings) ? o.siblings : Array.isArray(base.siblings) ? base.siblings : []).filter(s => s && typeof s.name === 'string' && s.name.trim()).slice(0, 3),   // 동생 이름은 my-profile.js에만
         neisApiKey: o.neisApiKey || base.neisApiKey || '',
         school: Object.assign({ name: '', region: '', atptCode: '', schoolCode: '', homepage: '', links: [], newsBoards: [] }, base.school || {}, o.school || {})
       };

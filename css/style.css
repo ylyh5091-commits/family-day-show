@@ -508,3 +508,24 @@ html,body{overflow-x:hidden}
 .demo-tag{background:#fff;color:#D6336C;border-radius:999px;padding:2px 9px;font-weight:400;letter-spacing:.02em}
 body:has(.demo-ribbon) .top h1::after{content:'체험판';display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 9px;border-radius:999px;background:linear-gradient(90deg,#FFB3C7,#C9B6FF);color:#fff;font-size:13px;letter-spacing:0;font-family:"Jua",sans-serif}
 
+
+/* 🤝 남매 우애 */
+.sib-mission{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:#EAFBF3;color:#2F5D4A}
+.sib-emo{font-size:30px}
+.sib-garden{display:flex;gap:2px;justify-content:space-between;margin:10px 0 0;padding:8px 10px;border-radius:12px;background:linear-gradient(#FFFDF5,#F1FBE9);font-size:20px}
+.sib-garden span{width:9%;text-align:center;color:#C9D9C2}
+.sib-garden span.on{animation:sibpop .5s ease-out}
+@keyframes sibpop{0%{transform:scale(.3)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.sib-tip{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:#F2FBF6;line-height:1.6}
+
+
+/* 🫶 우리 가족 팀 */
+.team-motto{margin:0 0 8px;font-family:"Jua",sans-serif;color:#B85A1E}
+.team-m{background:#FFF3E6;color:#7A4A1E}
+.team-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.team-p{border:2px dashed #F3C9A6;background:#fff;border-radius:16px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;cursor:pointer;filter:grayscale(.7);opacity:.75;transition:.2s}
+.team-p span{font-size:30px}
+.team-p small{font-size:12px;color:#7A4A1E}
+.team-p.on{border:2px solid #FF9F6B;background:#FFF1E4;filter:none;opacity:1;transform:translateY(-2px);box-shadow:0 4px 10px rgba(255,159,107,.3)}
+.team-done{margin:10px 0 0;text-align:center;color:#D6336C}
+

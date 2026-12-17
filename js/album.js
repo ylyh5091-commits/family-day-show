@@ -27,6 +27,7 @@
     D().episodes = eps().slice(0, 200);
   }
 
+  U.openStory = () => composer();   // 다른 카드에서 '이야기 남기기' 창을 열 때
   function composer() {
     const st = { tag: '😆', by: 'kid', photo: '' };
     App.modal(`<h3 class="fun-font" style="font-size:24px">📸 오늘의 이야기 남기기</h3>
