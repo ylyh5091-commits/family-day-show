@@ -53,7 +53,7 @@
         let raw = null;
         try { raw = localStorage.getItem(KEY); } catch (e) { raw = null; }   // 저장소를 못 쓰는 브라우저에서도 열리게
         // 체험판: 처음이거나 보여 줄 이름이 바뀌었으면 예시 기록을 새로 채워요
-        if (DEMO && raw) { try { if (JSON.parse(raw).demoName !== window.DEMO_NAME) raw = null; } catch (e) { raw = null; } }
+        if (DEMO && raw) { try { if (JSON.parse(raw).demoName !== window.DEMO_NAME + (window.DEMO_VER || '')) raw = null; } catch (e) { raw = null; } }
         if (!raw && DEMO && window.DEMO_SEED) { window.DEMO_SEED(d, uid); this.data = d; this.save(); return d; }
         if (raw) {
           const saved = JSON.parse(raw);

@@ -462,3 +462,33 @@ html,body{overflow-x:hidden}
 }
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 😆 웃음 앨범 */
+.ep-strip { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 8px; scroll-snap-type: x mandatory; }
+.ep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+.ep-tile { flex: 0 0 104px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 6px 8px; border: 0; border-radius: 14px; background: #fff; box-shadow: 0 4px 14px rgba(255, 143, 171, .25); cursor: pointer; transform: rotate(-1.5deg); transition: transform .2s; font: inherit; }
+.ep-tile:nth-child(even) { transform: rotate(1.5deg); }
+.ep-tile:hover, .ep-tile:focus-visible { transform: rotate(0) scale(1.05); }
+.ep-tile img { width: 92px; height: 92px; object-fit: cover; border-radius: 8px; }
+.ep-tile .ep-emo { width: 92px; height: 92px; display: grid; place-items: center; font-size: 44px; border-radius: 8px; background: #FFF4F8; }
+.ep-tile small { font-size: 12px; color: var(--ink-soft, #8a6f8c); max-width: 92px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ep-new .ep-emo { background: repeating-linear-gradient(45deg, #FFF4F8, #FFF4F8 8px, #FFE8F0 8px, #FFE8F0 16px); color: #FF8FAB; }
+.ep-tags { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ep-tag { display: flex; flex-direction: column; align-items: center; padding: 8px 4px; border: 2px solid #FFE0EA; border-radius: 14px; background: #fff; font-size: 26px; cursor: pointer; }
+.ep-tag small { font-size: 12px; color: #8a6f8c; }
+.ep-tag.on { border-color: #FF8FAB; background: #FFF0F5; transform: scale(1.04); }
+.ep-prev img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 14px; margin-top: 8px; }
+.ep-view img { width: 100%; border-radius: 16px; }
+.ep-view .ep-big { font-size: 90px; text-align: center; }
+
+/* 🎂 생일·기념일 */
+.bd-list { display: grid; gap: 8px; }
+.bd-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border: 0; border-radius: 14px; background: #FFF6F9; font: inherit; text-align: left; cursor: pointer; }
+.bd-row .grow { display: flex; flex-direction: column; font-weight: 700; color: #5a3d5c; }
+.bd-row .grow small { font-weight: 400; color: #9a7f9c; font-size: 12px; }
+.bd-row b { color: #d6336c; white-space: nowrap; }
+.bd-row.today { background: linear-gradient(90deg, #FFE0EA, #F3E8FF); animation: bdglow 1.6s ease-in-out infinite; }
+@keyframes bdglow { 50% { box-shadow: 0 0 0 4px rgba(255, 143, 171, .25); } }
+.bd-emo { font-size: 26px; }
+.bd-ideas { display: grid; gap: 6px; }
+.bd-ideas div { padding: 10px 12px; border-radius: 12px; background: #FFF4F8; font-weight: 700; }

@@ -47,8 +47,10 @@
         ta.oninput = () => m.querySelector('#l-err').textContent = '';
         m.querySelector('#l-ok').onclick = () => {
           if (!ta.value.trim()) { m.querySelector('#l-err').textContent = '편지 내용을 적어 주세요.'; ta.focus(); return; }
-          D().letters.push({ id: Store.uid(), from, date: m.querySelector('#l-date').value, text: ta.value.trim(), openedAt: '' });
+          const lt = { id: Store.uid(), from, date: m.querySelector('#l-date').value, text: ta.value.trim(), openedAt: '' };
+          D().letters.push(lt);
           Store.save(); close(); App.toast('편지를 넣어 두었어요 💌'); App.refresh();
+          if (U.offerSend) U.offerSend({ k: 'letter', lid: lt.id, from: lt.from, text: lt.text });   // 아이 폰으로도
         };
         setTimeout(() => ta.focus(), 50);
       });
@@ -86,6 +88,9 @@
       <h3 class="sub">💾 백업 · 옮기기</h3>
       <p class="muted" style="margin:0 0 6px">모든 기록은 이 기기 브라우저에만 저장돼요. 브라우저 기록을 지우면 사라질 수 있으니 가끔 백업해 주세요. 백업 파일에는 가족 기록이 들어 있으니 다른 사람과 공유하지 마세요.</p>
       <div class="toolbar"><button class="btn small" id="bk-out">백업 파일 내려받기 ⬇️</button><label class="btn small" style="cursor:pointer">백업 불러오기 ⬆️<input type="file" id="bk-in" accept=".json,application/json" style="display:none"></label><span class="sp"></span><button class="btn small danger" id="bk-reset">처음부터 다시</button></div>
+      ${window.FAMILY_LOCKED ? `<h3 class="sub">🔒 이 휴대폰 잠그기</h3>
+      <p class="muted" style="margin:0 0 6px">휴대폰을 남에게 빌려주거나 바꿀 때 써요. 잠그면 다시 열 때 아빠의 가족 열쇠 QR이 필요해요.</p>
+      <div class="toolbar"><button class="btn small" id="lk-lock">열쇠만 지우고 잠그기 🔒</button><button class="btn small danger" id="lk-wipe">기록까지 모두 지우고 잠그기</button></div>` : ''}
     </div>`;
   }
 
@@ -157,6 +162,16 @@
     };
     root.querySelector('#bk-reset').onclick = () => App.confirm('모든 기록을 지우고 처음부터 시작할까요? 되돌릴 수 없어요.', () =>
       App.confirm('정말 지울까요? 백업을 먼저 받아 두는 것을 권해요.', () => { Store.reset(); unlocked = false; App.toast('처음 상태로 돌아갔어요'); App.go('home'); }));
+    // 🔒 잠긴 가족판에서만: 이 기기에 보관된 열쇠(와 기록)를 지우고 잠금 화면으로
+    const forget = (wipe) => {
+      if (wipe) { try { localStorage.removeItem('kid-planner-v1'); } catch (e) { /* 없음 */ } }
+      const q = indexedDB.deleteDatabase('family-day-lock');
+      q.onsuccess = q.onerror = q.onblocked = () => location.replace(location.pathname);
+    };
+    const lk = root.querySelector('#lk-lock'), wp = root.querySelector('#lk-wipe');
+    if (lk) lk.onclick = () => App.confirm('이 휴대폰을 잠글까요? 다시 열려면 가족 열쇠 QR이 필요해요.', () => forget(false));
+    if (wp) wp.onclick = () => App.confirm('이 휴대폰의 기록을 모두 지우고 잠글까요? 되돌릴 수 없어요.', () =>
+      App.confirm('정말 지울까요? 백업을 먼저 받아 두는 것을 권해요.', () => forget(true)));
   }
 
   App.register('parents', {
@@ -221,6 +236,7 @@
               h.reply = { from, sticker, text: m.querySelector('#r-text').value.trim(), at: new Date().toISOString(), seen: false };
               U.addWarmth && U.addWarmth(0.5);
               Store.save(); close(); App.toast('답장을 보냈어요 💝'); App.refresh();
+              if (U.offerSend) U.offerSend({ k: 'reply', hid: h.id, at: h.at, msg: h.msg, theme: h.theme, stickers: (h.stickers || []).slice(0, 8), reply: h.reply });
             };
           });
       });

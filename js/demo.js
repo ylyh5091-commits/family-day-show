@@ -7,6 +7,7 @@
   window.MY_PROFILE = undefined;   // 나머지 개인 정보는 체험판에서 버려요
   window.DEMO_MODE = true;
   window.DEMO_NAME = name;
+  window.DEMO_VER = '·3';   // 예시 기록이 바뀌면 숫자를 올려요 (예전 체험 기록을 새 예시로)
   window.DEMO_PROFILE = {
     appTitle: title, childName: name, grade: 3, classNo: '', birthday: '',
     school: { name: '', region: '', atptCode: '', schoolCode: '', homepage: '', links: [], newsBoards: [] }
@@ -38,7 +39,7 @@ window.DEMO_SEED = function (d, uid) {
   const iso = n => { const x = new Date(t); x.setDate(x.getDate() + n); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
   const at = n => { const x = new Date(); x.setHours(x.getHours() - n); return x.toISOString(); };
   const n = window.DEMO_NAME || '봄이';
-  d.demoName = n;   // 이름이 바뀌면 예시 기록을 새로 채우려고 기억해 둬요
+  d.demoName = n + (window.DEMO_VER || '');   // 이름이 바뀌면 예시 기록을 새로 채우려고 기억해 둬요
   d.family.theme = 'unicorn';
   d.family.mascot = '🐰';
   d.family.warmth = 42;
@@ -60,6 +61,17 @@ window.DEMO_SEED = function (d, uid) {
   ];
   d.promises = [{ id: uid(), title: '주말에 같이 쿠키 굽기 🍪', date: iso(2), who: 'both', done: false }];
   d.good[iso(-1)] = ['친구랑 줄넘기 100개 했어', '급식에 돈가스 나왔어', '미술 시간에 칭찬받았어'];
+  d.episodes = [
+    { id: uid(), at: at(5), tag: '😆', by: 'kid', text: '아빠가 줄넘기 2단 뛰기 하다가 줄에 걸렸어 ㅋㅋㅋ', photo: '' },
+    { id: uid(), at: at(30), tag: '🥰', by: 'mom', text: '간식을 동생이랑 반씩 나눠 먹었어요. 마음이 쑥쑥 자라요', photo: '' },
+    { id: uid(), at: at(54), tag: '💪', by: 'kid', text: '수학 익힘책 혼자 다 풀었다!', photo: '' }
+  ];
+  const md = (k) => iso(k).slice(5);
+  d.bdays = [
+    { id: uid(), kind: 'friend', name: '서연이', md: md(3), memo: '리본 머리핀' },
+    { id: uid(), kind: 'grand', name: '외할머니', md: md(9), memo: '꽃 좋아하심' },
+    { id: uid(), kind: 'teacher', name: '담임 선생님', md: md(40), memo: '' }
+  ];
   d.stars.count = 7;
   d.stars.reward = '주말에 좋아하는 간식 고르기';
   d.vacations = [{ id: uid(), name: '겨울방학', start: iso(12), end: iso(70), src: 'demo' }];
