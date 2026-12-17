@@ -503,3 +503,8 @@ html,body{overflow-x:hidden}
 .top h1.long .wave { font-size: .85em; }
 @media (max-width: 480px) { .top h1.long + * { } .top > div:first-child { min-width: 0; } }
 
+
+/* 체험판 표시 (가족판과 안 헷갈리게) */
+.demo-tag{background:#fff;color:#D6336C;border-radius:999px;padding:2px 9px;font-weight:400;letter-spacing:.02em}
+body:has(.demo-ribbon) .top h1::after{content:'체험판';display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 9px;border-radius:999px;background:linear-gradient(90deg,#FFB3C7,#C9B6FF);color:#fff;font-size:13px;letter-spacing:0;font-family:"Jua",sans-serif}
+

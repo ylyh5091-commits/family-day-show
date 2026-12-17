@@ -16,10 +16,11 @@
 window.addEventListener('DOMContentLoaded', () => {
   const r = document.createElement('div');
   r.className = 'demo-ribbon';
-  r.innerHTML = '🎈 마음껏 눌러 봐! <button type="button" class="share" title="카톡으로 이 앱 자랑하기">💌 자랑하기</button> <button type="button" class="reset" title="처음 모습으로 돌아가기">🔄 처음부터</button>';
+  r.innerHTML = '<b class="demo-tag">체험판</b> 🎈 마음껏 눌러 봐! <button type="button" class="share" title="카톡으로 이 앱 자랑하기">💌 자랑하기</button> <button type="button" class="reset" title="처음 모습으로 돌아가기">🔄 처음부터</button>';
   // 카카오톡 등으로 체험판 링크 보내기: 휴대폰 공유 창 → 안 되면 복사 → 그것도 안 되면 링크를 보여 줘요
-  const LINK = /\.github\.io$/.test(location.hostname) ? location.origin + location.pathname + '?v=1217' :   // ?v= 숫자를 바꾸면 카톡이 미리보기(제목·그림)를 새로 읽어요 'https://claude.ai/artifact/BmWRGiyuvbvNPNqK6F58CD';
-  const MSG = '🎀 오늘도 행복한 우리가족 — 아이와 엄마 아빠가 마음 카드·편지·오늘의 질문을 주고받는 가족 앱이에요. 한번 눌러 보세요! 💞';
+  // ?v= 숫자를 바꾸면 카톡이 미리보기(제목·그림)를 새로 읽어요
+  const LINK = /\.github\.io$/.test(location.hostname) ? location.origin + location.pathname + '?v=1218' : 'https://claude.ai/artifact/BmWRGiyuvbvNPNqK6F58CD';
+  const MSG = '🎀 [체험판] 오늘도 행복한 우리가족 — 아이와 엄마 아빠가 마음 카드·편지·오늘의 질문을 주고받는 가족 앱이에요. 한번 눌러 보세요! 💞';
   r.querySelector('.share').onclick = async () => {
     try { if (navigator.share) { await navigator.share({ title: '오늘도 행복한 우리가족 체험판', text: MSG, url: LINK }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(MSG + '\n' + LINK); App.toast('링크를 담았어! 카톡 대화창에 붙여 넣어 줘 💛'); return; } catch (e) { /* 복사 막힘 */ }
