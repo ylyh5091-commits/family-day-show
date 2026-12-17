@@ -2,7 +2,7 @@
 (function () {
   const DOW = ['일', '월', '화', '수', '목', '금', '토'];
   const pad = n => String(n).padStart(2, '0');
-  const WHO = { mom: { label: '엄마', cls: 'c-pink', emoji: '👩' }, dad: { label: '아빠', cls: 'c-blue', emoji: '👨' }, kid: { label: '스스로', cls: 'c-yellow', emoji: '🙋' }, both: { label: '엄마·아빠', cls: 'c-purple', emoji: '👨‍👩‍👧' } };
+  const WHO = { mom: { label: '엄마', cls: 'c-pink', emoji: '👩' }, dad: { label: '아빠', cls: 'c-blue', emoji: '👨' }, kid: { label: '스스로', cls: 'c-yellow', emoji: '🙋' }, both: { label: '엄마·아빠', cls: 'c-purple', emoji: '👨‍👩‍👧‍👦' } };
 
   const U = {
     DOW, pad, WHO,

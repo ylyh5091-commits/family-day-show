@@ -8,7 +8,7 @@
 
   function lockScreen(root) {
     const has = !!D().family.pin;
-    root.innerHTML = `<div class="top"><div><h1>👨‍👩‍👧 엄마아빠 공간</h1></div></div>
+    root.innerHTML = `<div class="top"><div><h1>👨‍👩‍👧‍👦 엄마아빠 공간</h1></div></div>
       <div class="card" style="max-width:380px;margin:30px auto;text-align:center">
         <div style="font-size:48px">🔐</div>
         <h2 style="justify-content:center">${has ? '엄마 아빠 숫자를 눌러 주세요' : '처음이에요! 숫자 4자리를 정해 주세요'}</h2>
@@ -175,7 +175,7 @@
   }
 
   App.register('parents', {
-    tab: 5, icon: '👨‍👩‍👧', label: '엄마아빠',
+    tab: 5, icon: '👨‍👩‍👧‍👦', label: '엄마아빠',
     render(root) {
       if (!unlocked) { lockScreen(root); return; }
       const t = U.today();
@@ -187,7 +187,7 @@
       const queued = D().letters.filter(l => !l.date || l.date >= U.todayIso()).sort((a, b) => (a.date || '9').localeCompare(b.date || '9'));
       const br = breathing();
       root.innerHTML = `
-        <div class="top"><div><div class="date">엄마 아빠만 보는 곳</div><h1>👨‍👩‍👧 엄마아빠 공간</h1></div><button class="btn small" id="lock">잠그기 🔐</button></div>
+        <div class="top"><div><div class="date">엄마 아빠만 보는 곳</div><h1>👨‍👩‍👧‍👦 엄마아빠 공간</h1></div><button class="btn small" id="lock">잠그기 🔐</button></div>
         <div class="grid">
           <div class="card wide k-pink"><h2><span class="emo">💌</span>${U.esc(U.iga(name))} 보낸 마음 카드 ${unseen ? `<span class="now-badge">새 카드 ${unseen}</span>` : ''}</h2>
             ${hearts.length ? `<div class="mail-list">${hearts.slice(0, 12).map(h => `<div class="mail-item">
@@ -226,7 +226,7 @@
         const h = D().hearts.find(x => x.id === id);
         const [sticker, text] = U.REPLIES[+i];
         App.modal(`<h3>${sticker} 답장 보내기</h3>
-          <label class="f">누가 보내나요?</label><div class="seg" id="r-from"><button type="button" data-f="mom" class="${h.to === 'dad' ? '' : 'on'}">👩 엄마</button><button type="button" data-f="dad" class="${h.to === 'dad' ? 'on' : ''}">👨 아빠</button><button type="button" data-f="both">👨‍👩‍👧 같이</button></div>
+          <label class="f">누가 보내나요?</label><div class="seg" id="r-from"><button type="button" data-f="mom" class="${h.to === 'dad' ? '' : 'on'}">👩 엄마</button><button type="button" data-f="dad" class="${h.to === 'dad' ? 'on' : ''}">👨 아빠</button><button type="button" data-f="both">👨‍👩‍👧‍👦 같이</button></div>
           <label class="f">한마디 더 (선택)</label><input type="text" id="r-text" maxlength="60" value="${U.esc(text)}!">
           <div class="act"><button class="btn" data-close>취소</button><button class="btn primary" id="r-ok">답장 보내기 💝</button></div>`,
           (m, close) => {

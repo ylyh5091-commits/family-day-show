@@ -43,7 +43,7 @@
     let drawn = false;
     App.modal(`<h3 class="fun-font" style="font-size:24px">💌 마음 카드 만들기</h3>
       <label class="f">누구에게 보낼까?</label>
-      <div class="to-pick">${[['mom', '👩', '엄마'], ['dad', '👨', '아빠'], ['both', '👨‍👩‍👧', '엄마 아빠']].map(([k, e, n]) => `<button type="button" data-to="${k}" class="${st.to === k ? 'on' : ''}"><span>${e}</span>${n}</button>`).join('')}</div>
+      <div class="to-pick">${[['mom', '👩', '엄마'], ['dad', '👨', '아빠'], ['both', '👨‍👩‍👧‍👦', '엄마 아빠']].map(([k, e, n]) => `<button type="button" data-to="${k}" class="${st.to === k ? 'on' : ''}"><span>${e}</span>${n}</button>`).join('')}</div>
       <label class="f">카드 고르기</label>
       <div class="theme-pick">${THEMES.map(t => `<button type="button" data-th="${t.k}" class="mc-${t.k} ${st.theme === t.k ? 'on' : ''}" title="${t.n}">${t.e}</button>`).join('')}</div>
       <div id="mc-prev"></div>
