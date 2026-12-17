@@ -492,3 +492,7 @@ html,body{overflow-x:hidden}
 .bd-emo { font-size: 26px; }
 .bd-ideas { display: grid; gap: 6px; }
 .bd-ideas div { padding: 10px 12px; border-radius: 12px; background: #FFF4F8; font-weight: 700; }
+
+/* 🌟 오늘은 어떤 날 */
+.mean-todo { margin: 0 0 10px; padding: 12px 14px; border-radius: 14px; background: #F6F0FF; font-weight: 700; color: #5a3d5c; }
+
