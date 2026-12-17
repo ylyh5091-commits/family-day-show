@@ -224,7 +224,7 @@
       const vb = vi ? (vi.now ? `☃️ ${U.esc(vi.name)} 중! 개학 D-${vi.days}` : `🎒 ${U.esc(vi.name)}까지 D-${vi.days}`) : '';
       root.innerHTML = `
         <div class="top">
-          <div><div class="date">${U.korDate(t)}</div><h1>${U.esc(p.appTitle)} <span class="wave">👋</span></h1></div>
+          <div><div class="date">${U.korDate(t)}</div><h1 class="${p.appTitle.length > 7 ? 'long' : ''}">${U.esc(p.appTitle)} <span class="wave">👋</span></h1></div>
           <div class="top-right">${vb ? `<span class="dday">${vb}</span>` : ''}<button class="theme-btn" id="theme-btn" aria-label="앱 꾸미기">🎨</button></div>
         </div>
         <div class="hello"><span class="mascot" title="눌러 보세요">${mascot}</span><div class="say">${U.esc(greeting(p.childName))}</div></div>

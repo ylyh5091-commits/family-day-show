@@ -1,9 +1,9 @@
 // 🎪 보여주기(체험판) 전용 설정 — 학교·반·생일·연락처는 하나도 쓰지 않아요
-// 이 컴퓨터에 개인 설정(my-profile.js)이 있으면 '이름·앱 이름'만 가져와요. 없으면(링크로 보낸 체험판) 가상의 아이 '봄이'
+// 이 컴퓨터에 개인 설정(my-profile.js)이 있으면 '이름'만 가져와요. 없으면(링크로 보낸 체험판) 가상의 아이 '봄이'
 (function () {
   const mine = window.MY_PROFILE || {};
   const name = typeof mine.childName === 'string' && mine.childName.trim() ? mine.childName.trim().slice(0, 10) : '봄이';
-  const title = typeof mine.appTitle === 'string' && mine.appTitle.trim() ? mine.appTitle.trim().slice(0, 20) : '우리' + name;
+  const title = '오늘도 행복한 우리가족';   // 체험판 앱 이름 (아이 이름은 인사말에만)
   window.MY_PROFILE = undefined;   // 나머지 개인 정보는 체험판에서 버려요
   window.DEMO_MODE = true;
   window.DEMO_NAME = name;

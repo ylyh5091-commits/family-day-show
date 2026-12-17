@@ -496,3 +496,10 @@ html,body{overflow-x:hidden}
 /* 🌟 오늘은 어떤 날 */
 .mean-todo { margin: 0 0 10px; padding: 12px 14px; border-radius: 14px; background: #F6F0FF; font-weight: 700; color: #5a3d5c; }
 
+
+/* 긴 앱 이름도 한눈에 (예: 오늘도 행복한 우리가족) */
+.top { flex-wrap: wrap; row-gap: 6px; }
+.top h1.long { font-size: clamp(20px, 6.4vw, 30px); letter-spacing: -0.03em; }
+.top h1.long .wave { font-size: .85em; }
+@media (max-width: 480px) { .top h1.long + * { } .top > div:first-child { min-width: 0; } }
+
